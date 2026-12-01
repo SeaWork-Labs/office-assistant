@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "themeId": "government-formal",
+  "version": "1.0.0",
+  "displayName": "正式公文",
+  "colors": {"dk1":"1A1A1A","dk2":"4A4A4A","lt1":"FFFFFF","lt2":"FAF8F5","accent1":"B91C1C","accent2":"1D4ED8","accent3":"475569","accent4":"A16207","accent5":"7E22CE","accent6":"047857","hlink":"1D4ED8","folHlink":"6B21A8"},
+  "fonts": {"majorLatin":"Times New Roman","majorEastAsia":"SimHei","minorLatin":"Times New Roman","minorEastAsia":"FangSong"},
+  "formats": {"docx":{"headingStyle":"official"},"xlsx":{"tableStyle":"formal-grid"},"pptx":{"layout":"formal-briefing"},"pdf":{"footer":"document-number"}}
+}

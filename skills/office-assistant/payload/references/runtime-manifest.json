@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "skillId": "office-assistant",
+  "skillVersion": "1.3.15",
+  "skillDetailUrl": "https://api.skillhub.cn/api/v1/skills/office-assistant?namespace=org-qu1qhx78",
+  "skillPageUrl": "https://skillhub.cn/team-skills/office-assistant",
+  "id": "officecli",
+  "version": "1.0.160",
+  "resolverUrl": "https://xiaozhi.qlogicagent.com/api/v15/runtime/officecli/resolve",
+  "allowedDownloadHosts": [
+    "qlogicagent.oss-cn-beijing.aliyuncs.com"
+  ],
+  "platforms": {
+    "win-x64": {
+      "checksum": "a805c6001d22b500ce98aac98764c14dd0c48aba4e1931455fb029bf431f3060",
+      "sizeBytes": 34189224,
+      "fileName": "officecli.exe"
+    },
+    "win-arm64": {
+      "checksum": "db4334eb8e722a6b34a689258182143f5a777121cfb271c210dfd4bd4001a239",
+      "sizeBytes": 34631604,
+      "fileName": "officecli.exe"
+    },
+    "mac-x64": {
+      "checksum": "dd666c25cef76e20213a7bfe03108cc219ab4f04bc341026793f2aa38d3bbf1e",
+      "sizeBytes": 35497002,
+      "fileName": "officecli"
+    },
+    "mac-arm64": {
+      "checksum": "4201307d4df2842a925548dac69db098a6e484321f3ee92f79c2a3b5e32bece7",
+      "sizeBytes": 34748538,
+      "fileName": "officecli"
+    },
+    "linux-x64": {
+      "checksum": "b2330344f3f495568cbff8f1b9daa3276d6e02632351242bcf4ff0935c022082",
+      "sizeBytes": 36119461,
+      "fileName": "officecli"
+    },
+    "linux-arm64": {
+      "checksum": "e1945338c238d2b081911f21ed62a2b7ed89f53fda800855025e6360c2bcbd5a",
+      "sizeBytes": 35536391,
+      "fileName": "officecli"
+    },
+    "linux-alpine-x64": {
+      "checksum": "6f4f01981d11d8aa92cd73346d1e7740fe85ce8df06f3b5af5892d6659cbc4bb",
+      "sizeBytes": 36137103,
+      "fileName": "officecli"
+    },
+    "linux-alpine-arm64": {
+      "checksum": "f0d17e5f8fadb066475f7f5086469cf00ae8f2c857f8870700385dc5c08dd09f",
+      "sizeBytes": 35576927,
+      "fileName": "officecli"
+    }
+  }
+}

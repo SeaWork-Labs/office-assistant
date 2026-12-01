@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillhub.cn/schemas/agent-production-v1.schema.json",
+  "title": "Office Agent Production v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "reviewMode", "provenance", "stages", "risks"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "reviewMode": {"enum": ["auto", "review", "high-risk-review"]},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "stages": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "prefixItems": [
+        {"$ref": "#/$defs/materialStage"},
+        {"$ref": "#/$defs/factStage"},
+        {"$ref": "#/$defs/businessStage"},
+        {"$ref": "#/$defs/decisionStage"},
+        {"$ref": "#/$defs/structureStage"},
+        {"$ref": "#/$defs/expressionStage"},
+        {"$ref": "#/$defs/executionStage"},
+        {"$ref": "#/$defs/contentStage"},
+        {"$ref": "#/$defs/scriptStage"},
+        {"$ref": "#/$defs/visualStage"},
+        {"$ref": "#/$defs/storyboardStage"}
+      ],
+      "items": false
+    },
+    "risks": {"type": "array", "maxItems": 128, "items": {"$ref": "#/$defs/risk"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]{0,63}$"},
+    "refs": {"type": "array", "uniqueItems": true, "maxItems": 1000, "items": {"$ref": "#/$defs/id"}},
+    "textList": {"type": "array", "maxItems": 64, "items": {"type": "string", "minLength": 1}},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runId", "creationMode", "artifactSource", "generator", "sourceMaterialHash", "generatedAt", "startedAt", "completedAt", "asOfDate", "inputProjectSha256", "checkpointChainSha256"],
+      "properties": {
+        "runId": {"type": "string", "pattern": "^ap-[0-9a-f]{32}$"},
+        "creationMode": {"enum": ["runtime_generated", "packaged_example"]},
+        "artifactSource": {"enum": ["agent-created", "fixture-replay"]},
+        "generator": {"const": "office-agent-production"},
+        "sourceMaterialHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "generatedAt": {"type": "string", "format": "date-time"},
+        "startedAt": {"type": "string", "format": "date-time"},
+        "completedAt": {"type": "string", "format": "date-time"},
+        "asOfDate": {"type": "string", "format": "date"},
+        "inputProjectSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "checkpointChainSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "stageBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stageId", "stageName", "status", "artifactId", "artifactKind", "summary", "result", "factRefs", "dependsOn", "sourceMaterialHash", "createdAt"],
+      "properties": {
+        "stageId": {"$ref": "#/$defs/id"}, "stageName": {"type": "string", "minLength": 1, "maxLength": 80},
+        "status": {"const": "completed"}, "artifactId": {"$ref": "#/$defs/id"},
+        "artifactKind": {"type": "string", "minLength": 1, "maxLength": 80}, "summary": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "result": {}, "factRefs": {"$ref": "#/$defs/refs"}, "dependsOn": {"$ref": "#/$defs/refs"},
+        "sourceMaterialHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "needsUserReview": {"type": "boolean", "default": false}, "riskCodes": {"$ref": "#/$defs/refs"}
+      }
+    },
+    "materialStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "material_parse"}, "artifactKind": {"const": "material_analysis"}, "result": {"$ref": "#/$defs/materialAnalysis"}}}]},
+    "factStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "fact_editor"}, "artifactKind": {"const": "fact_ledger"}, "result": {"$ref": "#/$defs/factLedger"}}}]},
+    "businessStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "business_editor"}, "artifactKind": {"const": "claim_map"}, "result": {"$ref": "#/$defs/claimMap"}}}]},
+    "decisionStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "decision_editor"}, "artifactKind": {"const": "decision_brief"}, "result": {"$ref": "#/$defs/decisionBrief"}}}]},
+    "structureStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "structure_editor"}, "artifactKind": {"const": "narrative_map"}, "result": {"$ref": "#/$defs/narrativeMap"}}}]},
+    "expressionStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "expression_editor"}, "artifactKind": {"const": "copy_deck"}, "result": {"$ref": "#/$defs/copyDeck"}}}]},
+    "executionStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "execution_editor"}, "artifactKind": {"const": "action_contract"}, "result": {"$ref": "#/$defs/actionContract"}}}]},
+    "contentStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "professional_content"}, "artifactKind": {"const": "professional_content"}, "result": {"$ref": "#/$defs/professionalContent"}}}]},
+    "scriptStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "narrative_script"}, "artifactKind": {"const": "narrative_script"}, "result": {"$ref": "#/$defs/narrativeScript"}}}]},
+    "visualStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "visual_direction"}, "artifactKind": {"const": "art_direction"}, "result": {"$ref": "#/$defs/artDirection"}}}]},
+    "storyboardStage": {"allOf": [{"$ref": "#/$defs/stageBase"}, {"properties": {"stageId": {"const": "storyboard"}, "artifactKind": {"const": "storyboard"}, "result": {"$ref": "#/$defs/storyboard"}}}]},
+    "materialAnalysis": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "inventory"],
+      "properties": {"kind": {"const": "material_analysis"}, "inventory": {"type": "array", "minItems": 1, "maxItems": 1000, "items": {"type": "object", "additionalProperties": false, "required": ["sourceRef", "title", "format", "sections", "tables", "images"], "properties": {"sourceRef": {"$ref": "#/$defs/id"}, "title": {"type": "string", "minLength": 1}, "format": {"type": "string", "minLength": 1}, "sections": {"type": "integer", "minimum": 0}, "tables": {"type": "integer", "minimum": 0}, "images": {"type": "integer", "minimum": 0}}}}, "extractionNotes": {"$ref": "#/$defs/textList"}}
+    },
+    "editedFact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["factId", "subject", "metric", "value", "displayValue", "period", "sourceRef", "sourceObjectPath", "authority", "status"],
+      "properties": {"factId": {"$ref": "#/$defs/id"}, "subject": {"type": "string", "minLength": 1}, "metric": {"type": "string", "minLength": 1}, "value": {"type": ["string", "number", "integer", "boolean"]}, "displayValue": {"type": "string", "minLength": 1}, "unit": {"type": ["string", "null"]}, "period": {"type": "string", "minLength": 1}, "comparison": {"type": ["string", "null"]}, "sourceRef": {"$ref": "#/$defs/id"}, "sourceObjectPath": {"type": "string", "minLength": 1}, "authority": {"type": "string", "minLength": 1}, "status": {"enum": ["verified", "user_view", "inferred", "missing", "conflict"]}}
+    },
+    "factLedger": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "facts"],
+      "properties": {"kind": {"const": "fact_ledger"}, "facts": {"type": "array", "minItems": 1, "maxItems": 2000, "items": {"$ref": "#/$defs/editedFact"}}, "conflicts": {"type": "array", "maxItems": 128, "items": {"type": "object", "additionalProperties": false, "required": ["conflictId", "factRefs", "summary"], "properties": {"conflictId": {"$ref": "#/$defs/id"}, "factRefs": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "summary": {"type": "string", "minLength": 1}, "resolution": {"type": ["string", "null"]}}}}, "missingInformation": {"$ref": "#/$defs/textList"}}
+    },
+    "claimMap": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "claims"],
+      "properties": {"kind": {"const": "claim_map"}, "claims": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"type": "object", "additionalProperties": false, "required": ["claimId", "statement", "status", "factRefs"], "properties": {"claimId": {"$ref": "#/$defs/id"}, "statement": {"type": "string", "minLength": 1}, "status": {"enum": ["proven", "inferred", "pending"]}, "factRefs": {"$ref": "#/$defs/refs"}, "drivers": {"$ref": "#/$defs/textList"}, "risks": {"$ref": "#/$defs/textList"}, "opportunities": {"$ref": "#/$defs/textList"}}}}, "confirmationQuestions": {"$ref": "#/$defs/textList"}}
+    },
+    "decisionOption": {"type": "object", "additionalProperties": false, "required": ["optionId", "label", "factRefs"], "properties": {"optionId": {"$ref": "#/$defs/id"}, "label": {"type": "string", "minLength": 1}, "benefits": {"$ref": "#/$defs/textList"}, "costs": {"$ref": "#/$defs/textList"}, "risks": {"$ref": "#/$defs/textList"}, "constraints": {"$ref": "#/$defs/textList"}, "factRefs": {"$ref": "#/$defs/refs"}}},
+    "decisionBrief": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "decisions"],
+      "properties": {"kind": {"const": "decision_brief"}, "decisions": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"type": "object", "additionalProperties": false, "required": ["decisionId", "question", "options"], "properties": {"decisionId": {"$ref": "#/$defs/id"}, "question": {"type": "string", "minLength": 1}, "options": {"type": "array", "minItems": 2, "maxItems": 16, "items": {"$ref": "#/$defs/decisionOption"}}, "recommendedOptionRef": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}, "recommendationReason": {"type": ["string", "null"]}, "costOfInaction": {"$ref": "#/$defs/textList"}, "deadline": {"type": ["string", "null"]}, "missingInformation": {"$ref": "#/$defs/textList"}}}}}
+    },
+    "narrativeMap": {"type": "object", "additionalProperties": false, "required": ["kind", "nodes"], "properties": {"kind": {"const": "narrative_map"}, "nodes": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["nodeId", "role", "purpose", "order"], "properties": {"nodeId": {"$ref": "#/$defs/id"}, "role": {"enum": ["keep", "merge", "delete", "appendix"]}, "purpose": {"type": "string", "minLength": 1}, "claimRefs": {"$ref": "#/$defs/refs"}, "factRefs": {"$ref": "#/$defs/refs"}, "order": {"type": "integer", "minimum": 1}}}}}},
+    "copyDeck": {"type": "object", "additionalProperties": false, "required": ["kind", "copy"], "properties": {"kind": {"const": "copy_deck"}, "copy": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["copyId", "purpose", "text", "targetFormats"], "properties": {"copyId": {"$ref": "#/$defs/id"}, "purpose": {"enum": ["package_title", "section_title", "page_title", "chart_title", "annotation", "body", "executive_summary", "source_note", "decision_request", "action"]}, "text": {"type": "string", "minLength": 1}, "claimRefs": {"$ref": "#/$defs/refs"}, "factRefs": {"$ref": "#/$defs/refs"}, "targetFormats": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["docx", "xlsx", "pptx", "pdf"]}}}}}}},
+    "actionContract": {"type": "object", "additionalProperties": false, "required": ["kind", "actions"], "properties": {"kind": {"const": "action_contract"}, "actions": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["actionId", "action", "accountableOwner", "timeframe", "milestones", "resources", "acceptanceCriteria", "quantitativeThreshold", "escalationRule", "factRefs"], "properties": {"actionId": {"$ref": "#/$defs/id"}, "action": {"type": "string", "minLength": 1}, "accountableOwner": {"type": "string", "minLength": 1}, "contributors": {"$ref": "#/$defs/textList"}, "timeframe": {"type": "string", "minLength": 1}, "milestones": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "resources": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "dependencies": {"$ref": "#/$defs/textList"}, "acceptanceCriteria": {"type": "string", "minLength": 1}, "quantitativeThreshold": {"type": "string", "minLength": 1}, "escalationRule": {"type": "string", "minLength": 1}, "factRefs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}}}}}},
+    "professionalContent": {"type": "object", "additionalProperties": false, "required": ["kind", "title", "executiveSummary", "sections"], "properties": {"kind": {"const": "professional_content"}, "title": {"type": "string", "minLength": 1}, "executiveSummary": {"type": "string", "minLength": 1}, "sections": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["sectionId", "title", "body"], "properties": {"sectionId": {"$ref": "#/$defs/id"}, "title": {"type": "string", "minLength": 1}, "body": {"type": "string", "minLength": 1}, "claimRefs": {"$ref": "#/$defs/refs"}, "factRefs": {"$ref": "#/$defs/refs"}}}}}},
+    "narrativeScript": {"type": "object", "additionalProperties": false, "required": ["kind", "thesis", "tasks"], "properties": {"kind": {"const": "narrative_script"}, "thesis": {"type": "string", "minLength": 1}, "tasks": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["taskId", "order", "purpose", "takeaway"], "properties": {"taskId": {"$ref": "#/$defs/id"}, "order": {"type": "integer", "minimum": 1}, "purpose": {"type": "string", "minLength": 1}, "takeaway": {"type": "string", "minLength": 1}, "claimRefs": {"$ref": "#/$defs/refs"}, "factRefs": {"$ref": "#/$defs/refs"}}}}}},
+    "artDirection": {"type": "object", "additionalProperties": false, "required": ["kind", "tone", "concept", "visualMetaphor", "compositionStyle", "gridSystem", "typographyScale", "spacingSystem", "colorSemantics", "chartLanguage", "shapeLanguage", "imageLanguage", "iconLanguage", "density"], "properties": {"kind": {"const": "art_direction"}, "tone": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "concept": {"type": "string", "minLength": 1}, "visualMetaphor": {"type": "string", "minLength": 1}, "compositionStyle": {"type": "string", "minLength": 1}, "gridSystem": {"type": "string", "minLength": 1}, "typographyScale": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}}, "spacingSystem": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}}, "colorSemantics": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 1}}, "chartLanguage": {"type": "string", "minLength": 1}, "shapeLanguage": {"type": "string", "minLength": 1}, "imageLanguage": {"type": "string", "minLength": 1}, "iconLanguage": {"type": "string", "minLength": 1}, "density": {"enum": ["compact", "balanced", "spacious"]}, "brandProfileRef": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}}},
+    "storyboard": {"type": "object", "additionalProperties": false, "required": ["kind", "pages"], "properties": {"kind": {"const": "storyboard"}, "pages": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["pageId", "order", "pageRole", "primaryClaim", "readerTakeaway", "readerAction", "dominantVisual", "compositionIntent", "hierarchy", "density", "mandatoryContent"], "properties": {"pageId": {"$ref": "#/$defs/id"}, "order": {"type": "integer", "minimum": 1}, "pageRole": {"type": "string", "minLength": 1}, "primaryClaim": {"type": "string", "minLength": 1}, "readerTakeaway": {"type": "string", "minLength": 1}, "readerAction": {"type": "string", "minLength": 1}, "evidenceRefs": {"$ref": "#/$defs/refs"}, "dominantVisual": {"type": "string", "minLength": 1}, "supportingElements": {"$ref": "#/$defs/textList"}, "compositionIntent": {"type": "string", "minLength": 1}, "hierarchy": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "density": {"enum": ["compact", "balanced", "spacious"]}, "transitionFromPrevious": {"type": ["string", "null"]}, "transitionToNext": {"type": ["string", "null"]}, "mandatoryContent": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "optionalContent": {"$ref": "#/$defs/textList"}, "excludedContent": {"$ref": "#/$defs/textList"}}}}}},
+    "risk": {"type": "object", "additionalProperties": false, "required": ["riskCode", "severity", "summary", "stageId", "factRefs", "resolved"], "properties": {"riskCode": {"$ref": "#/$defs/id"}, "severity": {"enum": ["warning", "high"]}, "summary": {"type": "string", "minLength": 1}, "stageId": {"$ref": "#/$defs/id"}, "factRefs": {"$ref": "#/$defs/refs"}, "resolved": {"type": "boolean"}}}
+  }
+}

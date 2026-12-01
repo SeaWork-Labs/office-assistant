@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "themeId": "academic-publishing",
+  "version": "1.0.0",
+  "displayName": "学术出版",
+  "colors": {"dk1":"111111","dk2":"444444","lt1":"FFFFFF","lt2":"FAFAFA","accent1":"1E3A8A","accent2":"0369A1","accent3":"0F766E","accent4":"92400E","accent5":"6B21A8","accent6":"991B1B","hlink":"1D4ED8","folHlink":"5B21B6"},
+  "fonts": {"majorLatin":"Times New Roman","majorEastAsia":"SimSun","minorLatin":"Times New Roman","minorEastAsia":"SimSun"},
+  "formats": {"docx":{"headingStyle":"academic-numbered"},"xlsx":{"tableStyle":"publication"},"pptx":{"layout":"research-talk"},"pdf":{"footer":"citation-page"}}
+}

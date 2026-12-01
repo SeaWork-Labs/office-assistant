@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "themeId": "business-blue",
+  "version": "1.0.1",
+  "displayName": "商务蓝",
+  "colors": {"dk1":"172033","dk2":"2F3E56","lt1":"FFFFFF","lt2":"F3F6FA","accent1":"2563EB","accent2":"0EA5E9","accent3":"14B8A6","accent4":"F59E0B","accent5":"8B5CF6","accent6":"EF4444","hlink":"1D4ED8","folHlink":"6D28D9"},
+  "fonts": {"majorLatin":"Arial","majorEastAsia":"Microsoft YaHei","minorLatin":"Arial","minorEastAsia":"Microsoft YaHei"},
+  "formats": {"docx":{"headingStyle":"clean"},"xlsx":{"tableStyle":"medium-blue"},"pptx":{"layout":"airy-grid"},"pdf":{"footer":"page-and-project"}}
+}

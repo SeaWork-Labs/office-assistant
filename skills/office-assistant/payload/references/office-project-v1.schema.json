@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillhub.cn/schemas/office-project-v1.schema.json",
+  "title": "OfficeProject v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "projectId", "title", "locale", "revision", "goal", "sources", "facts", "brand", "templates", "records", "deliverables", "consistencyRules", "executionOrder", "acceptancePolicy"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "projectId": {"$ref": "#/$defs/id"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 240},
+    "locale": {"type": "string", "minLength": 2, "maxLength": 32},
+    "revision": {"type": "string", "minLength": 1, "maxLength": 64},
+    "goal": {"$ref": "#/$defs/goal"},
+    "sources": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/source"}},
+    "facts": {"type": "array", "maxItems": 1000, "items": {"$ref": "#/$defs/fact"}},
+    "materialBundle": {"$ref": "#/$defs/materialBundle"},
+    "visualAssets": {"type": "array", "maxItems": 512, "items": {"$ref": "#/$defs/visualAsset"}},
+    "communicationIntent": {"$ref": "communication-intent-v1.schema.json"},
+    "contentVisualPlan": {"$ref": "#/$defs/contentVisualPlan"},
+    "agentProduction": {"$ref": "agent-production-v1.schema.json"},
+    "brand": {"$ref": "#/$defs/brand"},
+    "templates": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/template"}},
+    "records": {"type": "array", "maxItems": 10000, "items": {"$ref": "#/$defs/record"}},
+    "deliverables": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"$ref": "#/$defs/deliverable"}},
+    "diagrams": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/diagramBinding"}},
+    "consistencyRules": {"type": "array", "maxItems": 1000, "items": {"$ref": "#/$defs/rule"}},
+    "executionOrder": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"$ref": "#/$defs/id"}},
+    "acceptancePolicy": {"$ref": "#/$defs/acceptance"},
+    "importProvenance": {"type": "array", "items": {"$ref": "#/$defs/importProvenance"}},
+    "enterpriseMemory": {"$ref": "#/$defs/enterpriseMemory"},
+    "evidenceChain": {"type": "array", "maxItems": 1000, "items": {"$ref": "#/$defs/evidenceBinding"}},
+    "livingDocument": {"$ref": "#/$defs/livingDocument"},
+    "qualityPolicy": {"$ref": "#/$defs/qualityPolicy"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]{0,63}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "hexColor": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
+    "officeFormat": {"enum": ["docx", "xlsx", "pptx", "pdf"]},
+    "goal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["instruction", "targetFormats", "needsCrossFileConsistency", "consolidateSources", "preserveBrand", "forceSmartDelivery"],
+      "properties": {
+        "instruction": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "targetFormats": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/officeFormat"}},
+        "projectPhase": {"enum": ["intake", "delivery"], "default": "delivery"},
+        "needsCrossFileConsistency": {"type": "boolean"},
+        "consolidateSources": {"type": "boolean"},
+        "preserveBrand": {"type": "boolean"},
+        "forceSmartDelivery": {"type": "boolean"},
+        "deliveryScenario": {"enum": ["business_review", "client_bid", "finance_fundraising", "custom"]},
+        "modifyExisting": {"type": "boolean"},
+        "diagramSpecVersion": {"const": 1},
+        "diagramPolicy": {"enum": ["none", "auto", "required"]},
+        "nativeSmartArt": {"type": "boolean", "default": false},
+        "qualityEngineVersion": {"const": 1},
+        "livingDocumentVersion": {"const": 1},
+        "enterpriseMemoryVersion": {"const": 1},
+        "materialBundleVersion": {"const": 1},
+        "contentVisualEngineVersion": {"const": 1},
+        "adaptiveCompositionVersion": {"const": 1},
+        "visualAssetEngineVersion": {"const": 1},
+        "agentProductionVersion": {"const": 1},
+        "agentReviewMode": {"enum": ["auto", "review", "high-risk-review"]}
+      }
+    },
+    "section": {
+      "type": "object", "additionalProperties": false,
+      "required": ["heading", "summary", "location", "confidence"],
+      "properties": {
+        "heading": {"type": "string", "minLength": 1}, "summary": {"type": "string", "minLength": 1},
+        "location": {"type": "string", "minLength": 1}, "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "table": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "location", "columns", "rowCount", "summary", "confidence"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1}, "location": {"type": "string", "minLength": 1},
+        "columns": {"type": "array", "items": {"type": "string"}}, "rowCount": {"type": "integer", "minimum": 0},
+        "summary": {"type": "string", "minLength": 1}, "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sourceId", "sha256", "format", "title"],
+      "properties": {
+        "sourceId": {"$ref": "#/$defs/id"}, "path": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"},
+        "format": {"type": "string", "minLength": 1, "maxLength": 32}, "title": {"type": "string", "minLength": 1},
+        "pageCount": {"type": "integer", "minimum": 0, "maximum": 100000}, "sheetCount": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "slideCount": {"type": "integer", "minimum": 0, "maximum": 100000},
+        "markdownPath": {"type": "string"}, "sections": {"type": "array", "items": {"$ref": "#/$defs/section"}},
+        "tables": {"type": "array", "items": {"$ref": "#/$defs/table"}},
+        "role": {"enum": ["baseline", "data", "template", "brand_reference", "screenshot", "material"]},
+        "useAsBaseline": {"type": "boolean"}
+      }
+    },
+    "materialBundle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "bundleId", "items"],
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "bundleId": {"$ref": "#/$defs/id"},
+        "items": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/$defs/materialItem"}},
+        "relations": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/materialRelation"}}
+      }
+    },
+    "materialItem": {
+      "type": "object", "additionalProperties": false,
+      "required": ["materialId", "sourceRef", "kind", "role", "extractedKinds", "confidence"],
+      "properties": {
+        "materialId": {"$ref": "#/$defs/id"},
+        "sourceRef": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["office", "spreadsheet", "pdf", "scan", "image", "web", "email", "structured_data", "database_export", "erp_export", "crm_export", "archive", "text", "other"]},
+        "role": {"enum": ["baseline", "data", "template", "brand_reference", "evidence", "historical", "material"]},
+        "period": {"type": "string", "minLength": 1, "maxLength": 64},
+        "version": {"type": "string", "minLength": 1, "maxLength": 64},
+        "extractedKinds": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"enum": ["text", "table", "image", "ocr", "metadata", "office_structure", "formula", "chart", "notes", "web_content", "email_headers"]}
+        },
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "materialRelation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["relationId", "fromId", "toId", "kind"],
+      "properties": {
+        "relationId": {"$ref": "#/$defs/id"},
+        "fromId": {"$ref": "#/$defs/id"},
+        "toId": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["previous_version", "supplements", "template_for", "attachment_of", "derived_from"]}
+      }
+    },
+    "fact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["factId", "key", "value", "authority", "provenance", "confidence"],
+      "properties": {
+        "factId": {"$ref": "#/$defs/id"}, "key": {"type": "string", "minLength": 1}, "value": {},
+        "valueType": {"enum": ["string", "number", "percentage", "currency", "date", "boolean"]},
+        "display": {"type": "string", "minLength": 1, "maxLength": 500}, "unit": {"type": "string"},
+        "authority": {"type": "string", "minLength": 1}, "provenance": {"type": "string", "minLength": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "visualAsset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["assetId", "sourceRef", "sha256", "mediaKind", "role", "assetClass", "approvalStatus", "sourceLocator", "orientation"],
+      "properties": {
+        "assetId": {"$ref": "#/$defs/id"},
+        "sourceRef": {"$ref": "#/$defs/id"},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "normalizedPath": {"type": "string", "minLength": 1},
+        "normalizedSha256": {"$ref": "#/$defs/sha256"},
+        "mediaKind": {"enum": ["raster", "vector", "rendered_page"]},
+        "role": {"enum": ["logo", "product", "team", "screenshot", "case_photo", "icon", "evidence", "decorative", "unknown"]},
+        "assetClass": {"enum": ["brand_asset", "business_media", "historical_screenshot", "evidence", "decorative", "unclassified"]},
+        "approvalStatus": {"enum": ["candidate", "approved", "rejected"]},
+        "sourceLocator": {"type": "string", "minLength": 1, "maxLength": 500},
+        "occurrences": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/visualAssetOccurrence"}},
+        "pixelWidth": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "pixelHeight": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "normalizedPixelWidth": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "normalizedPixelHeight": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "orientation": {"enum": ["landscape", "portrait", "square", "unknown"]},
+        "background": {"enum": ["light", "dark", "mixed", "transparent", "unknown"]},
+        "subject": {"enum": ["logo", "product", "person", "interface", "scene", "diagram", "unknown"]},
+        "focalPoint": {"$ref": "#/$defs/normalizedPoint"},
+        "textSafeRegions": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/normalizedRect"}},
+        "operations": {
+          "type": "array", "maxItems": 12, "uniqueItems": true,
+          "items": {"enum": ["trim_border", "crop_to_focal_point", "remove_outer_whitespace", "remove_window_frame", "harmonize_color_temperature", "background_cutout", "background_unify", "generate_crop_variants", "select_background_contrast_variant"]}
+        },
+        "variants": {"type": "array", "maxItems": 12, "items": {"$ref": "#/$defs/visualAssetVariant"}},
+        "quality": {"$ref": "#/$defs/visualAssetQuality"},
+        "preferredOnLight": {"$ref": "#/$defs/id"},
+        "preferredOnDark": {"$ref": "#/$defs/id"}
+      }
+    },
+    "visualAssetOccurrence": {
+      "type": "object", "additionalProperties": false, "required": ["sourceRef", "sourceLocator"],
+      "properties": {
+        "sourceRef": {"$ref": "#/$defs/id"},
+        "sourceLocator": {"type": "string", "minLength": 1, "maxLength": 500},
+        "page": {"type": "integer", "minimum": 1},
+        "caption": {"type": "string", "maxLength": 300},
+        "nearbyText": {"type": "string", "maxLength": 1200},
+        "element": {"type": "string", "maxLength": 120}
+      }
+    },
+    "visualAssetVariant": {
+      "type": "object", "additionalProperties": false,
+      "required": ["variantId", "path", "sha256", "purpose", "pixelWidth", "pixelHeight", "operations"],
+      "properties": {
+        "variantId": {"$ref": "#/$defs/id"},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "purpose": {"enum": ["layout_crop", "subject_cutout", "light_background", "dark_background"]},
+        "aspectRatio": {"type": "string", "maxLength": 32},
+        "background": {"enum": ["light", "dark", "mixed", "transparent", "unknown"]},
+        "pixelWidth": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "pixelHeight": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "operations": {
+          "type": "array", "maxItems": 8, "minItems": 1, "uniqueItems": true,
+          "items": {"enum": ["crop_to_focal_point", "background_cutout", "background_unify", "generate_crop_variants", "select_background_contrast_variant", "harmonize_color_temperature"]}
+        }
+      }
+    },
+    "visualAssetQuality": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sharpnessScore", "minimumRecommendedWidth", "minimumRecommendedHeight", "lowResolution", "backgroundCutoutAvailable", "riskCodes"],
+      "properties": {
+        "sharpnessScore": {"type": "number", "minimum": 0, "maximum": 2},
+        "minimumRecommendedWidth": {"type": "integer", "minimum": 1},
+        "minimumRecommendedHeight": {"type": "integer", "minimum": 1},
+        "lowResolution": {"type": "boolean"},
+        "backgroundCutoutAvailable": {"type": "boolean"},
+        "riskCodes": {
+          "type": "array", "maxItems": 8, "uniqueItems": true,
+          "items": {"enum": ["low_resolution", "low_sharpness", "background_cutout_unavailable"]}
+        }
+      }
+    },
+    "normalizedPoint": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y", "confidence"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "normalizedRect": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y", "width", "height", "confidence"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0, "maximum": 1},
+        "y": {"type": "number", "minimum": 0, "maximum": 1},
+        "width": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "height": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "contentVisualPlan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "planId", "narrative", "layouts", "refinementPolicy"],
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "planId": {"$ref": "#/$defs/id"},
+        "narrative": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/$defs/narrativeSection"}},
+        "layouts": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/$defs/deliverableLayout"}},
+        "semanticColors": {"$ref": "#/$defs/semanticColorPolicy"},
+        "refinementPolicy": {"$ref": "#/$defs/refinementPolicy"}
+      }
+    },
+    "semanticColorPolicy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["primary", "positive", "warning", "risk", "neutral"],
+      "properties": {
+        "primary": {"type": "string", "minLength": 1, "maxLength": 200},
+        "positive": {"type": "string", "minLength": 1, "maxLength": 200},
+        "warning": {"type": "string", "minLength": 1, "maxLength": 200},
+        "risk": {"type": "string", "minLength": 1, "maxLength": 200},
+        "neutral": {"type": "string", "minLength": 1, "maxLength": 200}
+      }
+    },
+    "narrativeSection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sectionId", "role", "headline", "purpose", "factRefs", "representationChoiceRefs", "order"],
+      "properties": {
+        "sectionId": {"$ref": "#/$defs/id"},
+        "role": {"type": "string", "minLength": 1, "maxLength": 64},
+        "headline": {"type": "string", "minLength": 1, "maxLength": 240},
+        "purpose": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "factRefs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "representationChoiceRefs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "order": {"type": "integer", "minimum": 1, "maximum": 1000}
+      }
+    },
+    "deliverableLayout": {
+      "type": "object", "additionalProperties": false,
+      "required": ["deliverableId", "format", "layoutIntent", "density", "overflow", "blocks"],
+      "properties": {
+        "deliverableId": {"$ref": "#/$defs/id"},
+        "format": {"enum": ["docx", "xlsx", "pptx"]},
+        "layoutIntent": {"$ref": "#/$defs/adaptiveLayoutIntent"},
+        "density": {"enum": ["concise", "balanced", "detailed"]},
+        "overflow": {"enum": ["split", "appendix", "split_then_appendix"]},
+        "blocks": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"$ref": "#/$defs/layoutBlock"}},
+        "slides": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"$ref": "#/$defs/presentationSlide"}}
+      }
+    },
+    "presentationSlide": {
+      "type": "object", "additionalProperties": false,
+      "required": ["slideNumber", "role", "conclusion", "visualForm", "hierarchy", "colorRole"],
+      "properties": {
+        "slideNumber": {"type": "integer", "minimum": 1, "maximum": 256},
+        "role": {"enum": ["cover", "decision", "evidence", "comparison", "risk", "action", "diagram", "appendix"]},
+        "conclusion": {"type": "string", "minLength": 1, "maxLength": 240},
+        "factRefs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "visualForm": {"enum": ["headline", "narrative", "kpi", "trend", "threshold", "product", "case", "comparison", "composition", "risk_matrix", "timeline", "responsibility_matrix", "decision_contract", "detail_table", "diagram", "image"]},
+        "hierarchy": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"enum": ["conclusion", "evidence", "action", "source"]}},
+        "colorRole": {"enum": ["primary", "positive", "warning", "risk", "neutral"]},
+        "allowSparse": {"type": "boolean"},
+        "assetRefs": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "adaptiveLayoutIntent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rationale", "readingFlow", "hierarchy", "composition", "constraintRefs", "adaptationRules"],
+      "properties": {
+        "rationale": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "readingFlow": {"type": "string", "minLength": 1, "maxLength": 500},
+        "hierarchy": {"type": "string", "minLength": 1, "maxLength": 500},
+        "composition": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "constraintRefs": {"type": "array", "maxItems": 32, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "adaptationRules": {"type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 500}},
+        "compositionDrivers": {
+          "type": "array", "maxItems": 5, "uniqueItems": true,
+          "items": {"enum": ["subject_focus", "text_safe_area", "reading_order", "density_budget", "brand_profile"]}
+        }
+      }
+    },
+    "layoutBlock": {
+      "type": "object", "additionalProperties": false,
+      "required": ["blockId", "sectionRef", "kind", "layoutRole", "importance", "factRefs"],
+      "properties": {
+        "blockId": {"$ref": "#/$defs/id"},
+        "sectionRef": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["title", "narrative", "kpi", "table", "chart", "diagram", "callout", "image", "action", "appendix"]},
+        "layoutRole": {"type": "string", "minLength": 1, "maxLength": 80},
+        "importance": {"enum": ["primary", "supporting", "context"]},
+        "factRefs": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "visualForm": {"enum": ["auto", "headline", "narrative", "kpi", "trend", "threshold", "product", "case", "comparison", "composition", "risk_matrix", "timeline", "responsibility_matrix", "decision_contract", "detail_table", "diagram", "image"]},
+        "selectionReason": {"type": "string", "minLength": 1, "maxLength": 500},
+        "colorRole": {"enum": ["primary", "positive", "warning", "risk", "neutral"]},
+        "assetRefs": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "assetPurpose": {"type": "string", "minLength": 1, "maxLength": 500}
+      }
+    },
+    "refinementPolicy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["maxPasses", "candidateStrategy", "mandatoryDimensions", "deterministicRepairs"],
+      "properties": {
+        "maxPasses": {"type": "integer", "minimum": 1, "maximum": 3},
+        "candidateStrategy": {"const": "score_then_select"},
+        "mandatoryDimensions": {
+          "type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true,
+          "items": {"enum": ["structure", "visual", "facts", "expression", "editability"]}
+        },
+        "deterministicRepairs": {
+          "type": "array", "uniqueItems": true,
+          "items": {"enum": ["reflow_text", "split_overflow", "fit_table", "relayout_chart", "relayout_visual", "contrast_theme", "move_appendix"]}
+        }
+      }
+    },
+    "brand": {
+      "type": "object", "additionalProperties": false,
+      "required": ["themeId", "version", "definition"],
+      "dependentRequired": {
+        "profile": ["profileSha256"],
+        "profileSha256": ["profile"],
+        "sourceRef": ["profile", "profileSha256"]
+      },
+      "properties": {
+        "themeId": {"$ref": "#/$defs/id"}, "version": {"type": "string", "minLength": 1}, "definition": {"type": "string", "minLength": 1},
+        "profile": {"type": "string", "minLength": 1}, "profileSha256": {"$ref": "#/$defs/sha256"}, "sourceRef": {"$ref": "#/$defs/id"},
+        "seed": {"$ref": "#/$defs/brandSeed"}
+      }
+    },
+    "brandSeed": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "seedId", "sourceSha256", "dark", "light", "primary", "secondary", "accent", "headingLatin", "headingEastAsia", "bodyLatin", "bodyEastAsia", "typeScale", "chartPalette", "logoPresent"],
+      "properties": {
+        "schemaVersion": {"const": 1}, "seedId": {"$ref": "#/$defs/id"}, "sourceSha256": {"$ref": "#/$defs/sha256"},
+        "dark": {"$ref": "#/$defs/hexColor"}, "light": {"$ref": "#/$defs/hexColor"}, "primary": {"$ref": "#/$defs/hexColor"}, "secondary": {"$ref": "#/$defs/hexColor"}, "accent": {"$ref": "#/$defs/hexColor"},
+        "headingLatin": {"type": "string", "minLength": 1, "maxLength": 120}, "headingEastAsia": {"type": "string", "minLength": 1, "maxLength": 120},
+        "bodyLatin": {"type": "string", "minLength": 1, "maxLength": 120}, "bodyEastAsia": {"type": "string", "minLength": 1, "maxLength": 120},
+        "typeScale": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 32}},
+        "chartPalette": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": {"$ref": "#/$defs/hexColor"}},
+        "logoPresent": {"type": "boolean"}
+      }
+    },
+    "enterpriseMemory": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "memoryId", "version", "definition", "sha256", "sourceRefs"],
+      "properties": {
+        "schemaVersion": {"const": 1}, "memoryId": {"$ref": "#/$defs/id"}, "version": {"type": "string", "minLength": 1},
+        "definition": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"},
+        "sourceRefs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "template": {
+      "type": "object", "additionalProperties": false,
+      "required": ["templateId", "format", "path", "sha256"],
+      "properties": {"templateId": {"$ref": "#/$defs/id"}, "format": {"enum": ["docx", "xlsx", "pptx"]}, "path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "record": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recordId", "data"],
+      "properties": {"recordId": {"$ref": "#/$defs/id"}, "data": {"type": "object"}}
+    },
+    "deliverable": {
+      "type": "object", "additionalProperties": false,
+      "required": ["deliverableId", "format", "path", "purpose", "sourceRefs", "requiredChecks"],
+      "dependentRequired": {
+        "baselineSourceId": ["editScript"],
+        "editScript": ["baselineSourceId"],
+        "editScriptSha256": ["baselineSourceId", "editScript"]
+      },
+      "properties": {
+        "deliverableId": {"$ref": "#/$defs/id"}, "format": {"$ref": "#/$defs/officeFormat"}, "path": {"type": "string", "minLength": 1},
+        "purpose": {"type": "string", "minLength": 1}, "sourceRefs": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "communicationChoiceRefs": {"type": "array", "maxItems": 64, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "templateId": {"$ref": "#/$defs/id"}, "recordId": {"$ref": "#/$defs/id"}, "derivedFrom": {"$ref": "#/$defs/id"},
+        "baselineSourceId": {"$ref": "#/$defs/id"}, "editScript": {"type": "string", "minLength": 1}, "editScriptSha256": {"$ref": "#/$defs/sha256"},
+        "requiredChecks": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "diagramPlacement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["deliverableId", "targetPath"],
+      "properties": {
+        "deliverableId": {"$ref": "#/$defs/id"},
+        "targetPath": {"type": "string", "pattern": "^(/body|/slide\\[[1-9][0-9]{0,3}\\])$"},
+        "renderer": {"enum": ["shapes", "smartart"], "default": "shapes"}
+      }
+    },
+    "diagramExport": {
+      "type": "object", "additionalProperties": false,
+      "required": ["svgPath"],
+      "properties": {
+        "svgPath": {"type": "string", "pattern": "^[^/\\\\:*?\"<>|]+\\.svg$"},
+        "pdfPath": {"type": "string", "pattern": "^[^/\\\\:*?\"<>|]+\\.pdf$"}
+      }
+    },
+    "diagramBinding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["spec", "placements"],
+      "properties": {
+        "spec": {"$ref": "diagram-spec-v1.schema.json"},
+        "placements": {"type": "array", "maxItems": 16, "items": {"$ref": "#/$defs/diagramPlacement"}},
+        "export": {"$ref": "#/$defs/diagramExport"}
+      }
+    },
+    "endpoint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["deliverableId", "pattern"],
+      "properties": {"deliverableId": {"$ref": "#/$defs/id"}, "pattern": {"type": "string", "minLength": 1, "maxLength": 500}}
+    },
+    "rule": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ruleId", "kind", "authority", "consumers", "severity", "rationale"],
+      "properties": {
+        "ruleId": {"$ref": "#/$defs/id"}, "factId": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["exact_text", "numeric", "date", "percentage", "currency", "chart_source", "narrative"]},
+        "authority": {"$ref": "#/$defs/endpoint"}, "consumers": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/endpoint"}},
+        "severity": {"enum": ["error", "warning"]}, "rationale": {"type": "string", "minLength": 1}
+      }
+    },
+    "evidenceBinding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidenceId", "factId", "deliverableId", "representation", "purpose", "kind"],
+      "properties": {
+        "evidenceId": {"$ref": "#/$defs/id"}, "factId": {"$ref": "#/$defs/id"}, "deliverableId": {"$ref": "#/$defs/id"},
+        "representation": {"enum": ["claim", "table", "chart", "diagram"]},
+        "representationChoiceId": {"$ref": "#/$defs/id"}, "purpose": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["exact_text", "numeric", "date", "percentage", "currency", "chart_source", "narrative"]},
+        "pattern": {"type": "string", "minLength": 1, "maxLength": 500}, "objectPath": {"type": "string", "minLength": 1},
+        "diagramId": {"$ref": "#/$defs/id"},
+        "sourceRef": {"$ref": "#/$defs/id"}, "sourceObjectPath": {"type": "string", "minLength": 1},
+        "sourceScale": {"type": "number", "exclusiveMinimum": 0}, "seriesIndex": {"type": "integer", "minimum": 0}, "seriesName": {"type": "string", "minLength": 1},
+        "valueIndex": {"type": "integer", "minimum": 0}, "category": {"type": "string", "minLength": 1},
+        "formulaPath": {"type": "string", "minLength": 1}, "formulaPattern": {"type": "string", "minLength": 1, "maxLength": 240}
+      }
+    },
+    "qualityPolicy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["officeIssueReadback", "evidenceTraceability", "fidelityPreservation", "livingDocumentImpact"],
+      "properties": {
+        "officeIssueReadback": {"type": "boolean"},
+        "blockSeverities": {"type": "array", "uniqueItems": true, "items": {"enum": ["error", "warning", "info"]}},
+        "blockSubtypes": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,79}$"}},
+        "evidenceTraceability": {"type": "boolean"},
+        "completeCoreChoiceEvidence": {"type": "boolean"},
+        "fidelityPreservation": {"type": "boolean"}, "livingDocumentImpact": {"type": "boolean"},
+        "forbiddenOutputPhrases": {"type": "array", "uniqueItems": true, "maxItems": 32, "items": {"type": "string", "minLength": 3, "maxLength": 120}},
+        "requireAdaptiveExpression": {"type": "boolean"},
+        "requirePaidGradeVisuals": {"type": "boolean"}
+      }
+    },
+    "dependency": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dependencyId", "fromType", "fromId", "toType", "toId"],
+      "properties": {
+        "dependencyId": {"$ref": "#/$defs/id"},
+        "fromType": {"enum": ["source", "fact", "brand", "communication", "enterprise_memory"]}, "fromId": {"$ref": "#/$defs/id"},
+        "toType": {"enum": ["deliverable", "diagram"]}, "toId": {"$ref": "#/$defs/id"}
+      }
+    },
+    "livingDocument": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schemaVersion", "lineageId", "updateMode", "dependencies"],
+      "properties": {
+        "schemaVersion": {"const": 1}, "lineageId": {"$ref": "#/$defs/id"}, "parentRevision": {"type": "string", "minLength": 1},
+        "updateMode": {"const": "affected_only"}, "dependencies": {"type": "array", "minItems": 1, "maxItems": 2000, "items": {"$ref": "#/$defs/dependency"}}
+      }
+    },
+    "acceptance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["editableSourceOpen", "pdfRenderReadback", "noBlankPages", "noTextClipping", "noMissingFonts", "crossFileConsistency"],
+      "properties": {
+        "editableSourceOpen": {"type": "boolean"}, "pdfRenderReadback": {"type": "boolean"}, "noBlankPages": {"type": "boolean"},
+        "noTextClipping": {"type": "boolean"}, "noMissingFonts": {"type": "boolean"}, "crossFileConsistency": {"type": "boolean"}
+      }
+    },
+    "importProvenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "receiptPath", "skillVersion", "runtimeVersion", "importedAt"],
+      "properties": {
+        "kind": {"const": "markitdown.batch-receipt"}, "receiptPath": {"type": "string", "minLength": 1},
+        "skillVersion": {"type": "string"}, "runtimeVersion": {"type": "string"}, "importedAt": {"type": "string", "format": "date-time"}
+      }
+    }
+  }
+}

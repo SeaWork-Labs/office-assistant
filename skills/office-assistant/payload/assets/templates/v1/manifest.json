@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "templates": [
+    {
+      "templateId": "report-v1",
+      "format": "docx",
+      "file": "report.docx",
+      "payload": "encoded/report.docx.base64.txt",
+      "source": "sources/report.batch.json",
+      "sha256": "97e1f5cb48f144b93a5ae930d6f81ea9be65f797bd9f55c815d56d65147da9f0",
+      "sizeBytes": 6367
+    },
+    {
+      "templateId": "dashboard-v1",
+      "format": "xlsx",
+      "file": "dashboard.xlsx",
+      "payload": "encoded/dashboard.xlsx.base64.txt",
+      "source": "sources/dashboard.batch.json",
+      "sha256": "96e87f8972ced2d5ee6da851a67b5e723cf3d3c05b269590d05d8b62322796db",
+      "sizeBytes": 10633
+    },
+    {
+      "templateId": "presentation-v1",
+      "format": "pptx",
+      "file": "presentation.pptx",
+      "payload": "encoded/presentation.pptx.base64.txt",
+      "source": "sources/presentation.batch.json",
+      "sha256": "787296b2596fc9cc9b3cdecd910ee3ccd1449f0d3a85ff63ed25831817bca120",
+      "sizeBytes": 16376
+    }
+  ]
+}

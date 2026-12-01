@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.1",
+  "themes": [
+    {"themeId": "business-blue", "file": "business-blue.json", "useCases": ["经营复盘", "项目报告", "数据看板"]},
+    {"themeId": "technology-dark", "file": "technology-dark.json", "useCases": ["技术方案", "产品发布", "路演"]},
+    {"themeId": "industrial-manufacturing", "file": "industrial-manufacturing.json", "useCases": ["制造方案", "质量报告", "设备提案"]},
+    {"themeId": "consulting-minimal", "file": "consulting-minimal.json", "useCases": ["咨询汇报", "客户建议书", "管理简报"]},
+    {"themeId": "financial-conservative", "file": "financial-conservative.json", "useCases": ["财务模型", "审计材料", "预算报告"]},
+    {"themeId": "academic-publishing", "file": "academic-publishing.json", "useCases": ["学术论文", "研究报告", "答辩"]},
+    {"themeId": "government-formal", "file": "government-formal.json", "useCases": ["公文", "投标文件", "正式表单"]},
+    {"themeId": "brand-marketing", "file": "brand-marketing.json", "useCases": ["品牌方案", "营销提案", "活动复盘"]}
+  ]
+}

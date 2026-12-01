@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "themeId": "financial-conservative",
+  "version": "1.0.0",
+  "displayName": "稳健金融",
+  "colors": {"dk1":"12251B","dk2":"40564A","lt1":"FFFFFF","lt2":"F4F7F5","accent1":"166534","accent2":"0F766E","accent3":"475569","accent4":"B45309","accent5":"7C3AED","accent6":"B91C1C","hlink":"075985","folHlink":"6B21A8"},
+  "fonts": {"majorLatin":"Georgia","majorEastAsia":"SimSun","minorLatin":"Arial","minorEastAsia":"Microsoft YaHei"},
+  "formats": {"docx":{"headingStyle":"formal"},"xlsx":{"tableStyle":"financial-model"},"pptx":{"layout":"investor-review"},"pdf":{"footer":"confidential-page"}}
+}

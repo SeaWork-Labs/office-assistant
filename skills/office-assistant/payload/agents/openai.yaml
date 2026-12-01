@@ -1,0 +1,7 @@
+interface:
+  display_name: "Office 全能助手"
+  short_description: "制作和修改 Word、Excel、PPT 与 PDF，交付成套文件并执行跨文件一致性检查"
+  default_prompt: "使用 $office-assistant 的内置示例生成一套经营月报完整交付包，自动打开成果预览，并告诉我哪些文件可以继续编辑。"
+
+policy:
+  allow_implicit_invocation: true

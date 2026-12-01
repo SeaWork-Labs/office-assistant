@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "skillVersion": "1.3.14",
+  "generatedAt": "2026-09-03T02:18:25.751Z",
+  "operation": "verify-office-agent-blindbox",
+  "caseCount": 3,
+  "sourceBundled": false,
+  "fixtureReplay": false,
+  "paidGradeVisualVerified": false,
+  "humanVisualReviewRequired": true,
+  "runtimeVersions": {
+    "officecli": "1.0.160",
+    "officepdf": "1.2.18"
+  },
+  "industries": [
+    "battery-recycling-finance",
+    "cold-chain-retail",
+    "hospital-operations"
+  ],
+  "cases": [
+    {
+      "caseId": "hospital-bed-operations",
+      "industry": "hospital-operations",
+      "agentProductionStartedAt": "2026-09-02T11:25:11.027Z",
+      "sourceMaterialHash": "f36eb98ae2d50bf7a5115384fcda6cff8b04f848b5e6a5c654a75cfcdc4677bb",
+      "stageFingerprint": "41058f94b2c93224767aa3627ee7f7178337cbc06f8d0ab0150fde8be81e0d47",
+      "checkpointChainSha256": "1ae34597004eca1e05f53a8d00343b068e82a3cdd2596921673b23531df6c148",
+      "typedStages": 11,
+      "storyboardPages": 9,
+      "slideCount": 9,
+      "declaredDeliverables": 6,
+      "eventCount": 102,
+      "maxSilentSeconds": 20.012,
+      "executionPassed": true,
+      "independentCheckPassed": true
+    },
+    {
+      "caseId": "cold-chain-retail-bid",
+      "industry": "cold-chain-retail",
+      "agentProductionStartedAt": "2026-09-02T11:27:34.312Z",
+      "sourceMaterialHash": "c8ba01b0dfe1877123e93bb32d3a9dd9e7f38b6ba45b1ef13419e536006d4371",
+      "stageFingerprint": "a22b03fa8abcdfcc9781ea12c7eff528cce562550a94b7301ece8636df3bfc89",
+      "checkpointChainSha256": "89f1a81ff595c18112e2f2b7550143cee11c4ec56db89732e4aae0f4241a2887",
+      "typedStages": 11,
+      "storyboardPages": 9,
+      "slideCount": 9,
+      "declaredDeliverables": 6,
+      "eventCount": 102,
+      "maxSilentSeconds": 20.038,
+      "executionPassed": true,
+      "independentCheckPassed": true
+    },
+    {
+      "caseId": "battery-recycling-finance",
+      "industry": "battery-recycling-finance",
+      "agentProductionStartedAt": "2026-09-02T11:29:56.933Z",
+      "sourceMaterialHash": "32a27cce323a3b0701cecc61bdc711ddd27cbcc3457d11889245eaa4b48e3f7b",
+      "stageFingerprint": "2d9fd58b410d2174a2a0ad69ab184fc811c2ccc702723fe2636a64e3ab3f181a",
+      "checkpointChainSha256": "9c166fa771ca026a73e969332fbb21a95da672273f16428d30c44f91252218da",
+      "typedStages": 11,
+      "storyboardPages": 9,
+      "slideCount": 9,
+      "declaredDeliverables": 6,
+      "eventCount": 102,
+      "maxSilentSeconds": 20.004,
+      "executionPassed": true,
+      "independentCheckPassed": true
+    }
+  ],
+  "limitations": [
+    "盲测原始材料含业务内容，不随公开 Skill 包分发；仅固化来源哈希、阶段指纹和 checkpoint 链供发布审计。",
+    "该证据证明陌生材料现场创作、事件、文件生成与独立技术验收，不代替 Microsoft Office/WPS 实机另存验证。",
+    "自动验收未声明付费级视觉通过，正式稳定版仍需人工视觉审阅。"
+  ]
+}

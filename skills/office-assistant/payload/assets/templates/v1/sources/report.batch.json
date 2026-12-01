@@ -1,0 +1,17 @@
+[
+  {"command":"set","path":"/","props":{"marginTop":"1.7cm","marginBottom":"1.7cm","marginLeft":"2cm","marginRight":"2cm"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"管理层报告","bold":"true","size":"10pt","color":"accent1","spaceAfter":"8pt"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"{{project.title}}","style":"Title","bold":"true","size":"26pt","color":"#172033","spaceAfter":"6pt"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"面向 {{customer}} 的事实、判断与行动","size":"11pt","color":"#64748B","spaceAfter":"18pt"}},
+  {"command":"add","parent":"/body","type":"table","props":{"data":"核心指标,本期结果;客户,{{customer}};收入 / 预算,{{revenue}};目标完成率,{{completion_rate}}","style":"MediumShading1Accent1","width":"100%","layout":"fixed","padding":"6pt","border.all":"single;0.75pt;D7E1EE"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"执行摘要","style":"Heading1","bold":"true","size":"17pt","color":"#172033","spaceBefore":"18pt","spaceAfter":"6pt"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"{{summary}}","style":"Normal","size":"11pt","lineSpacing":"1.35","spaceAfter":"12pt"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"关键判断","style":"Heading1","bold":"true","size":"17pt","color":"#172033","spaceBefore":"10pt","spaceAfter":"6pt"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"{{insight_one}}","style":"Normal","size":"10.5pt","color":"#334155","lineSpacing":"1.3","spaceAfter":"5pt"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"{{insight_two}}","style":"Normal","size":"10.5pt","color":"#334155","lineSpacing":"1.3","spaceAfter":"12pt"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"风险与行动","style":"Heading1","bold":"true","size":"17pt","color":"#172033","spaceBefore":"10pt","spaceAfter":"6pt"}},
+  {"command":"add","parent":"/body","type":"table","props":{"data":"事项,责任人,完成时间;{{action}},{{owner}},{{due_date}};{{risk}},{{owner}},{{due_date}}","style":"MediumShading1Accent1","width":"100%","layout":"fixed","padding":"6pt","border.all":"single;0.75pt;D7E1EE"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"本期范围与口径","style":"Heading1","bold":"true","size":"17pt","color":"#172033","spaceBefore":"10pt","spaceAfter":"6pt"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"关键结论、指标和责任行动均以本期权威数据与已确认口径为准。","style":"Normal","size":"10.5pt","color":"#475569","lineSpacing":"1.3"}},
+  {"command":"add","parent":"/body","type":"paragraph","props":{"text":"版本 {{project.revision}}  ·  {{project.locale}}","size":"9pt","color":"#94A3B8","align":"right","spaceBefore":"26pt"}}
+]

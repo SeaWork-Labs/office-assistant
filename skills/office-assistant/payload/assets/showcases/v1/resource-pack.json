@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "format": "office-showcases-zip-base64-v1",
+  "payload": "showcases.pack.base64.txt",
+  "archiveSha256": "4cfc4a8dc9a6c478861c8d044cb1e5d9fa09a43d63d61f02da3d6e369aeee5cc",
+  "archiveSizeBytes": 297966,
+  "uncompressedSizeBytes": 295894,
+  "entryCount": 13,
+  "limits": {
+    "maxEntries": 256,
+    "maxArchiveBytes": 8388608,
+    "maxUncompressedBytes": 8388608,
+    "maxEntryBytes": 4194304
+  }
+}

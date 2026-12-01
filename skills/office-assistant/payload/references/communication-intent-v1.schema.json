@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillhub.cn/schemas/communication-intent-v1.schema.json",
+  "title": "CommunicationIntent v1",
+  "description": "Audience, decision and representation contract shared by every OfficeProject output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "intentId", "audience", "decisionGoal", "coreMessage", "informationPriority", "evidenceRefs", "representationChoices", "densityBudget", "actionContract", "humanReviewPoints"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "intentId": {"$ref": "#/$defs/id"},
+    "audience": {"$ref": "#/$defs/audience"},
+    "decisionGoal": {"$ref": "#/$defs/decisionGoal"},
+    "coreMessage": {"type": "string", "minLength": 1, "maxLength": 500},
+    "informationPriority": {"$ref": "#/$defs/informationPriority"},
+    "evidenceRefs": {"type": "array", "maxItems": 1000, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "representationChoices": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/$defs/representationChoice"}},
+    "densityBudget": {"$ref": "#/$defs/densityBudget"},
+    "actionContract": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/action"}},
+    "humanReviewPoints": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/review"}},
+    "visualDirection": {"$ref": "#/$defs/visualDirection"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]{0,63}$"},
+    "factRefs": {"type": "array", "maxItems": 200, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "audience": {
+      "type": "object", "additionalProperties": false,
+      "required": ["primary", "professionalLevel", "readingScenario"],
+      "properties": {
+        "primary": {"type": "string", "minLength": 1, "maxLength": 240},
+        "professionalLevel": {"type": "string", "minLength": 1, "maxLength": 120},
+        "readingScenario": {"type": "string", "minLength": 1, "maxLength": 240}
+      }
+    },
+    "decisionGoal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "statement"],
+      "properties": {
+        "mode": {"enum": ["understand", "approve", "choose", "execute"]},
+        "statement": {"type": "string", "minLength": 1, "maxLength": 500}
+      }
+    },
+    "informationPriority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["core", "supporting", "appendix"],
+      "properties": {
+        "core": {"$ref": "#/$defs/factRefs"}, "supporting": {"$ref": "#/$defs/factRefs"}, "appendix": {"$ref": "#/$defs/factRefs"}
+      }
+    },
+    "representationChoice": {
+      "type": "object", "additionalProperties": false,
+      "required": ["choiceId", "representation", "purpose", "rationale", "informationTier", "factRefs", "targetFormats"],
+      "properties": {
+        "choiceId": {"$ref": "#/$defs/id"}, "representation": {"enum": ["body", "table", "chart", "diagram"]},
+        "purpose": {"type": "string", "minLength": 1, "maxLength": 500}, "rationale": {"type": "string", "minLength": 1, "maxLength": 500},
+        "informationTier": {"enum": ["core", "supporting", "appendix"]}, "factRefs": {"$ref": "#/$defs/factRefs"},
+        "targetFormats": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"enum": ["docx", "xlsx", "pptx", "pdf"]}},
+        "diagramId": {"$ref": "#/$defs/id"}
+      },
+      "allOf": [
+        {"if": {"properties": {"representation": {"const": "diagram"}}, "required": ["representation"]}, "then": {"required": ["diagramId"], "properties": {"targetFormats": {"not": {"contains": {"const": "xlsx"}}}}}},
+        {"if": {"properties": {"representation": {"enum": ["body", "table", "chart"]}}, "required": ["representation"]}, "then": {"not": {"required": ["diagramId"]}, "properties": {"targetFormats": {"contains": {"enum": ["docx", "xlsx", "pptx"]}}}}}
+      ]
+    },
+    "densityBudget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["maxNodesPerDiagram", "bodyDensity", "overflowStrategy"],
+      "properties": {
+        "maxPages": {"type": "integer", "minimum": 1, "maximum": 500}, "maxNodesPerDiagram": {"type": "integer", "minimum": 3, "maximum": 24},
+        "bodyDensity": {"enum": ["concise", "balanced", "detailed"]}, "overflowStrategy": {"enum": ["split", "appendix", "split_then_appendix"]}
+      }
+    },
+    "action": {
+      "type": "object", "additionalProperties": false,
+      "required": ["actionId", "action", "owner", "timeframe", "acceptanceCriteria", "factRefs"],
+      "properties": {
+        "actionId": {"$ref": "#/$defs/id"}, "action": {"type": "string", "minLength": 1, "maxLength": 500},
+        "owner": {"type": "string", "minLength": 1, "maxLength": 240}, "timeframe": {"type": "string", "minLength": 1, "maxLength": 240},
+        "acceptanceCriteria": {"type": "string", "minLength": 1, "maxLength": 500}, "factRefs": {"$ref": "#/$defs/factRefs"},
+        "milestones": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 240}},
+        "resources": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 240}},
+        "dependencies": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 240}},
+        "threshold": {"type": "string", "minLength": 1, "maxLength": 500},
+        "escalation": {"type": "string", "minLength": 1, "maxLength": 500}
+      }
+    },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reviewId", "question", "rationale", "blocking", "factRefs"],
+      "properties": {
+        "reviewId": {"$ref": "#/$defs/id"}, "question": {"type": "string", "minLength": 1, "maxLength": 500},
+        "rationale": {"type": "string", "minLength": 1, "maxLength": 500}, "blocking": {"type": "boolean"}, "factRefs": {"$ref": "#/$defs/factRefs"}
+      }
+    },
+    "visualConstraint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["constraintId", "statement", "source", "priority", "targetFormats"],
+      "properties": {
+        "constraintId": {"$ref": "#/$defs/id"},
+        "statement": {"type": "string", "minLength": 1, "maxLength": 500},
+        "source": {"enum": ["user", "brand", "content", "accessibility", "delivery"]},
+        "priority": {"enum": ["required", "preferred"]},
+        "targetFormats": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"enum": ["docx", "xlsx", "pptx", "pdf"]}}
+      }
+    },
+    "visualDirection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["objective", "tone", "hierarchy", "compositionGuidance", "imageryPolicy", "constraints", "exclusions", "assumedDefaults"],
+      "properties": {
+        "objective": {"type": "string", "minLength": 1, "maxLength": 500},
+        "tone": {"type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 240}},
+        "hierarchy": {"type": "string", "minLength": 1, "maxLength": 500},
+        "compositionGuidance": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "imageryPolicy": {"type": "string", "minLength": 1, "maxLength": 500},
+        "constraints": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/visualConstraint"}},
+        "exclusions": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 240}},
+        "assumedDefaults": {"type": "array", "maxItems": 16, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 240}}
+      }
+    }
+  }
+}

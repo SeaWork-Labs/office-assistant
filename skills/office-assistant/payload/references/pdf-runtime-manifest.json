@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "skillId": "office-assistant",
+  "skillVersion": "1.3.15",
+  "skillDetailUrl": "https://api.skillhub.cn/api/v1/skills/office-assistant?namespace=org-qu1qhx78",
+  "skillPageUrl": "https://skillhub.cn/team-skills/office-assistant",
+  "id": "officepdf",
+  "version": "1.2.19",
+  "resolverUrl": "https://xiaozhi.qlogicagent.com/api/v15/runtime/officepdf/resolve",
+  "allowedDownloadHosts": [
+    "qlogicagent.oss-cn-beijing.aliyuncs.com"
+  ],
+  "platforms": {
+    "win-x64": {
+      "checksum": "0f3aa84b5d214072221c135410016a8ed41d928a0e5fb58c431f2bbf1137cefb",
+      "sizeBytes": 47788032,
+      "fileName": "officepdf.exe"
+    },
+    "win-arm64": {
+      "checksum": "0c1e51a7399e430659864e8335286e5501f4a9764c9dd58c1c33edd00261cb72",
+      "sizeBytes": 45266432,
+      "fileName": "officepdf.exe"
+    },
+    "mac-x64": {
+      "checksum": "4f618b73758fc175ad5b4b5b6d62c2cab5f223c6c97eea3ec1071df992408a87",
+      "sizeBytes": 47617408,
+      "fileName": "officepdf"
+    },
+    "mac-arm64": {
+      "checksum": "9245e094550797af7e717657a92d87f09c35a8c5fedf969234a4baa6374d43f1",
+      "sizeBytes": 45887906,
+      "fileName": "officepdf"
+    },
+    "linux-x64": {
+      "checksum": "87e572b11092ddcf2d2b6d6851691877e46ab3cf784a5a250614b9345b4fda63",
+      "sizeBytes": 47034530,
+      "fileName": "officepdf"
+    },
+    "linux-arm64": {
+      "checksum": "91020060658cf22ca90b2cd5986b78fa9a0ddb1e8a0798e75458958b9fe688ea",
+      "sizeBytes": 45023394,
+      "fileName": "officepdf"
+    },
+    "linux-alpine-x64": {
+      "checksum": "87e572b11092ddcf2d2b6d6851691877e46ab3cf784a5a250614b9345b4fda63",
+      "sizeBytes": 47034530,
+      "fileName": "officepdf"
+    },
+    "linux-alpine-arm64": {
+      "checksum": "91020060658cf22ca90b2cd5986b78fa9a0ddb1e8a0798e75458958b9fe688ea",
+      "sizeBytes": 45023394,
+      "fileName": "officepdf"
+    }
+  }
+}

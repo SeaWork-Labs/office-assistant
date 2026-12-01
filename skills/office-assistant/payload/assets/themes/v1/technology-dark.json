@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "themeId": "technology-dark",
+  "version": "1.0.1",
+  "displayName": "科技深色",
+  "colors": {"dk1":"F8FAFC","dk2":"CBD5E1","lt1":"0B1220","lt2":"111827","accent1":"22D3EE","accent2":"38BDF8","accent3":"A78BFA","accent4":"34D399","accent5":"F472B6","accent6":"FBBF24","hlink":"67E8F9","folHlink":"C4B5FD"},
+  "fonts": {"majorLatin":"Arial","majorEastAsia":"Microsoft YaHei","minorLatin":"Arial","minorEastAsia":"Microsoft YaHei"},
+  "formats": {"docx":{"headingStyle":"high-contrast"},"xlsx":{"tableStyle":"dark-dashboard"},"pptx":{"layout":"dark-stage"},"pdf":{"footer":"minimal-dark"}}
+}

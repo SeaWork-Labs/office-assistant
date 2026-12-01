@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "purpose": "public-synthetic-unfamiliar-material-agent-production",
+  "fixtureReplay": false,
+  "prewrittenStageArtifacts": false,
+  "cases": [
+    {
+      "caseId": "hospital-bed-operations",
+      "industry": "hospital-operations",
+      "materials": ["../assets/blindbox/v1/materials/hospital-bed-operations.txt"],
+      "materialSha256": "713827ddaa0c89478eb0e45d01da36d3d80db1e23194396d29f7d1e4c36c7045"
+    },
+    {
+      "caseId": "cold-chain-retail-bid",
+      "industry": "cold-chain-retail",
+      "materials": ["../assets/blindbox/v1/materials/cold-chain-retail-bid.txt"],
+      "materialSha256": "c5823414199882e991cac0257a222a5b74437da9ce87966b9054481eff2ed735"
+    },
+    {
+      "caseId": "battery-recycling-finance",
+      "industry": "battery-recycling-finance",
+      "materials": ["../assets/blindbox/v1/materials/battery-recycling-finance.txt"],
+      "materialSha256": "cecbdc65a18773a95f05b19c4c6d1f451e5214c70ce5016c488b4539381ede23"
+    }
+  ],
+  "workflow": [
+    "prepare-materials.py：从每个 materials 列表创建不含 agentProduction 的 intake OfficeProject",
+    "agent-production.py start --artifact-source agent-created：建立独立运行会话",
+    "上层 Agent 按材料现场创建并依次 commit 11 个类型化阶段，禁止复制内置样例阶段",
+    "agent-production.py finalize：执行内容因果、时效、表达与故事板门禁",
+    "officepdf project-execute 与 project-check：生成六个文件并独立渲染复验",
+    "verify-office-agent-blindbox.py：核对三个行业的材料哈希、阶段指纹、checkpoint 链和交付结果"
+  ],
+  "requiredModes": ["auto", "review", "high-risk-review"],
+  "expectedEvidence": ["production-session.json", "checkpoints/", "artifacts/", "office-project.json", "blindbox-receipt.json", "outputs/", "independent-renders/"]
+}

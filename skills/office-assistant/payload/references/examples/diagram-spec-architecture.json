@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "diagramId": "office-diagram-architecture",
+  "type": "architecture",
+  "title": "Office 智能图形统一架构",
+  "direction": "top-down",
+  "communication": {
+    "intentId": "office-delivery-architecture",
+    "representationChoiceId": "architecture-overview",
+    "purpose": "解释统一智能交付架构及各层职责",
+    "audience": "需要评审 Office 智能交付方案的产品与工程团队",
+    "desiredResponse": "理解并批准单轨架构",
+    "coreMessage": "同一沟通目标和事实模型驱动所有可编辑交付物",
+    "maxNodesPerDiagram": 12
+  },
+  "facts": [
+    {
+      "factId": "local-materials",
+      "sourceId": "office-project",
+      "locator": "privacy.rawFilesUploaded",
+      "summary": "原文件留在本地，只使用结构化摘要进行语义规划",
+      "confidence": 1
+    }
+  ],
+  "nodes": [
+    {"id": "materials", "label": "Word / Excel / PPT / PDF / MarkItDown 材料", "shape": "database", "factRefs": ["local-materials"]},
+    {"id": "planner", "label": "LLMRouter 语义规划\n类型、节点、关系、事实引用", "shape": "process", "factRefs": ["local-materials"]},
+    {"id": "spec", "label": "DiagramSpec + 确定性布局\nOffice 品牌主题", "shape": "subroutine", "factRefs": []},
+    {"id": "outputs", "label": "Word / PPT 可编辑图形\nSVG / PDF 交付检查", "shape": "terminator", "factRefs": []}
+  ],
+  "edges": [
+    {"id": "materials-planner", "from": "materials", "to": "planner", "factRefs": ["local-materials"]},
+    {"id": "planner-spec", "from": "planner", "to": "spec", "factRefs": []},
+    {"id": "spec-outputs", "from": "spec", "to": "outputs", "factRefs": []}
+  ]
+}

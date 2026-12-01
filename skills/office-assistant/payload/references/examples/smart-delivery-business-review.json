@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "model": "auto",
+  "project": {
+    "projectId": "business-review-live-smoke",
+    "title": "经营月报智能交付验证",
+    "locale": "zh-CN",
+    "revision": "1",
+    "goal": {
+      "instruction": "把本月经营事实整理为一份可编辑管理层报告和对应 PDF，结论清楚，所有数值保持一致。",
+      "targetFormats": [
+        "docx",
+        "pdf"
+      ],
+      "needsCrossFileConsistency": true,
+      "consolidateSources": false,
+      "preserveBrand": false,
+      "diagramPolicy": "none"
+    },
+    "sources": [
+      {
+        "sourceId": "monthly-data",
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "format": "xlsx",
+        "title": "本月经营数据",
+        "sheetCount": 1
+      }
+    ],
+    "facts": [
+      {
+        "factId": "revenue-growth",
+        "key": "revenueGrowth",
+        "value": 0.1067,
+        "unit": "ratio",
+        "authority": "monthly-data:经营指标!B2",
+        "provenance": "monthly-data",
+        "confidence": 1
+      }
+    ],
+    "brand": {
+      "themeId": "business-blue",
+      "version": "1.0.0"
+    },
+    "templates": [],
+    "recordCount": 0
+  },
+  "privacy": {
+    "summarySchemaVersion": 1,
+    "rawFilesUploaded": false
+  }
+}

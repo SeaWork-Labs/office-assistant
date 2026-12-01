@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "themeId": "brand-marketing",
+  "version": "1.0.1",
+  "displayName": "品牌营销",
+  "colors": {"dk1":"201A2B","dk2":"51465F","lt1":"FFFFFF","lt2":"FBF7FC","accent1":"DB2777","accent2":"7C3AED","accent3":"0891B2","accent4":"EA580C","accent5":"65A30D","accent6":"DC2626","hlink":"7C3AED","folHlink":"9D174D"},
+  "fonts": {"majorLatin":"Arial","majorEastAsia":"Microsoft YaHei","minorLatin":"Arial","minorEastAsia":"Microsoft YaHei"},
+  "formats": {"docx":{"headingStyle":"editorial"},"xlsx":{"tableStyle":"brand-dashboard"},"pptx":{"layout":"visual-story"},"pdf":{"footer":"campaign-page"}}
+}

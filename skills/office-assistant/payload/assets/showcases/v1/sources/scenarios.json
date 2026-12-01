@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "business-review",
+      "deliveryScenario": "business_review",
+      "title": "2026年7月经营月报",
+      "audience": "华东事业部管理层",
+      "metricLabel": "营业收入",
+      "revenue": "CNY 12.80M",
+      "completionRate": "106.7%",
+      "summary": "本月营业收入超过预算，但10周订单覆盖与8周产能之间存在明确缺口；管理层需要决定是否增配2名工程资源，并同步确定6个积压项目的保障顺序。",
+      "insightOne": "收入连续三个月增长，7月较6月提升12.3%，增长主要来自核心客户续费与设备服务。",
+      "decisionLabel": "是否批准增配2名工程资源\n并确定6个积压项目的保障顺序",
+      "insightTwo": "收入已达标，但订单覆盖10周、现有产能仅8周，工程师负荷92%，交付能力而非销售跟踪是确认收入的主要约束。",
+      "action": "批准增配2名工程资源（招聘、外包或内部调配三选一），按收入递延风险确定6个积压项目的保障顺序；周度看板仅用于执行监控。",
+      "risk": "交付资源与订单增长不同步，可能影响下一季度确认收入。",
+      "riskEvidence": "订单覆盖10周，产能仅8周；积压6个项目，工程师负荷92%。",
+      "customerProductBreakdown": "续费贡献本月增量58%；设备服务27%；其他15%。",
+      "scenarioAnalysis": "基准确认率90%；增配2人提升至98%；不增配降至82%。",
+      "costOfInaction": "缺口持续一季将递延CNY 1.60M收入；6个项目面临延期。",
+      "owner": "华东事业部总经理",
+      "dueDate": "2026-09-09",
+      "resourceCommitment": "2名工程资源；招聘、外包或内部调配方案及预算上限由交付与财务共同确认",
+      "quantitativeThreshold": "确认率≥98%；积压项目≤2；工程师负荷≤85%",
+      "acceptanceCriteria": "2026-09-09前明确2名工程资源的来源与预算上限；2026-09-30前确认率达到98%、积压项目降至2个以内、工程师负荷降至85%以内。",
+      "priorTitle": "2026年6月经营月报",
+      "priorRevenue": "CNY 11.40M",
+      "priorCompletionRate": "98.3%",
+      "series": [
+        [
+          "5月",
+          10800000,
+          11200000
+        ],
+        [
+          "6月",
+          11400000,
+          11600000
+        ],
+        [
+          "7月",
+          12800000,
+          12000000
+        ]
+      ],
+      "themeId": "business-review-local",
+      "themeName": "经营复盘本地品牌",
+      "brandPalette": {"accent1":"315EFB","accent2":"0E7490","accent3":"C2410C","accent4":"7C3AED","accent5":"DC2626","accent6":"0F766E","dk2":"172033","lt2":"F1F5F9"}
+    },
+    {
+      "id": "client-bid",
+      "deliveryScenario": "client_bid",
+      "title": "新能源模组装配线客户方案",
+      "audience": "客户项目组",
+      "metricLabel": "项目报价",
+      "revenue": "CNY 6.80M",
+      "completionRate": "92.0%",
+      "summary": "方案覆盖上料、视觉定位、装配、测试和追溯工位；报价以当前技术边界为准，未确认选配项不纳入承诺。",
+      "insightOne": "客户价值集中在节拍稳定、追溯闭环与快速换型，机械方案和软件边界必须同步确认。",
+      "decisionLabel": "方案价值明确\n技术边界需先冻结",
+      "insightTwo": "当前报价覆盖五个核心工位，视觉复检与MES深度集成作为选配项单独管理。",
+      "action": "完成技术澄清会并冻结URS、节拍、良率和接口边界，之后再进入详细设计与采购。",
+      "risk": "来料公差与追溯接口尚未冻结，可能引起二次设计和交期变化。",
+      "riskEvidence": "3项公差、2个接口未冻结；返工一轮增加10个工作日、CNY 0.18M。",
+      "customerProductBreakdown": "机械系统35%；电控视觉24%；集成服务41%。",
+      "scenarioAnalysis": "按期冻结成熟度92%；延迟两周降至84%；采购冻结同步推迟。",
+      "costOfInaction": "不先冻结边界将增加CNY 0.36M成本；交付延后20个工作日。",
+      "owner": "方案总工程师",
+      "dueDate": "2026-09-10",
+      "resourceCommitment": "方案负责人牵头，机械、电控和软件各指定1名接口责任人",
+      "acceptanceCriteria": "2026-09-10前完成URS、节拍、良率和接口边界清单；四类边界确认率达到100%，每个未决项均有责任人与关闭日期。",
+      "quantitativeThreshold": "四类技术边界确认率=100%；未决项责任人与关闭日期完整率=100%",
+      "priorTitle": "标准自动化产线方案模板",
+      "priorRevenue": "CNY 0.00M",
+      "priorCompletionRate": "0.0%",
+      "series": [
+        [
+          "机械系统",
+          2380000,
+          2400000
+        ],
+        [
+          "电控视觉",
+          1640000,
+          1700000
+        ],
+        [
+          "集成服务",
+          2780000,
+          2900000
+        ]
+      ],
+      "themeId": "client-bid-local",
+      "themeName": "客户方案本地品牌",
+      "brandPalette": {"accent1":"0F766E","accent2":"0369A1","accent3":"A16207","accent4":"7C3AED","accent5":"BE123C","accent6":"4F46E5","dk2":"12312B","lt2":"ECFDF5"}
+    },
+    {
+      "id": "finance-fundraising",
+      "deliveryScenario": "finance_fundraising",
+      "title": "2027年度预算与融资路演",
+      "audience": "董事会",
+      "metricLabel": "年度收入目标",
+      "revenue": "CNY 32.00M",
+      "completionRate": "108.5%",
+      "summary": "预算以订单增长、服务续费和毛利改善为核心假设；路演材料区分历史事实与预测，不把未经确认的融资结果写成事实。",
+      "insightOne": "订阅收入和工业软件构成主要增长曲线，渠道投入需要与回款和留存指标绑定。",
+      "decisionLabel": "增长路径成立\n投入需绑定回款与留存",
+      "insightTwo": "融资预算可支撑18个月关键投入，但必须按季度设置现金消耗和招聘触发条件。",
+      "action": "建立预算滚动预测、现金安全线和融资里程碑看板，每月更新实际、预测与偏差归因。",
+      "risk": "扩张投入早于收入兑现会压缩现金跑道，应分阶段释放预算。",
+      "riskEvidence": "净现金消耗CNY 1.05M/月，安全线CNY 6.30M；收入延后两月，跑道18→14个月。",
+      "customerProductBreakdown": "订阅收入贡献增量62%；工业软件28%；服务10%。",
+      "scenarioAnalysis": "基准CNY 32.00M；乐观CNY 35.20M；保守CNY 27.80M并冻结招聘。",
+      "costOfInaction": "不分阶段释放将多消耗CNY 2.10M；提前4个月触及安全线。",
+      "owner": "财务总监",
+      "dueDate": "2026-10-15",
+      "resourceCommitment": "财务与战略部牵头，业务、招聘和融资各指定1名预测责任人",
+      "acceptanceCriteria": "2026-10-15前发布滚动预测；现金安全线、融资里程碑和招聘触发条件覆盖率达到100%，偏差项均有归因与纠偏动作。",
+      "quantitativeThreshold": "现金安全线≥CNY 6.30M；三类触发条件覆盖率=100%",
+      "priorTitle": "2026年度预算复盘",
+      "priorRevenue": "CNY 24.60M",
+      "priorCompletionRate": "101.2%",
+      "series": [
+        [
+          "Q1",
+          6800000,
+          6500000
+        ],
+        [
+          "Q2",
+          7600000,
+          7200000
+        ],
+        [
+          "Q3",
+          8300000,
+          7800000
+        ]
+      ],
+      "themeId": "finance-fundraising-local",
+      "themeName": "融资路演本地品牌",
+      "brandPalette": {"accent1":"6D28D9","accent2":"2563EB","accent3":"BE185D","accent4":"0E7490","accent5":"DC2626","accent6":"3F6212","dk2":"21143D","lt2":"F5F3FF"}
+    }
+  ]
+}

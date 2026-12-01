@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "themeId": "consulting-minimal",
+  "version": "1.0.1",
+  "displayName": "咨询极简",
+  "colors": {"dk1":"111827","dk2":"4B5563","lt1":"FFFFFF","lt2":"F9FAFB","accent1":"0F766E","accent2":"334155","accent3":"0284C7","accent4":"65A30D","accent5":"A855F7","accent6":"E11D48","hlink":"0369A1","folHlink":"7E22CE"},
+  "fonts": {"majorLatin":"Arial","majorEastAsia":"Microsoft YaHei","minorLatin":"Arial","minorEastAsia":"Microsoft YaHei"},
+  "formats": {"docx":{"headingStyle":"minimal"},"xlsx":{"tableStyle":"light-banded"},"pptx":{"layout":"message-first"},"pdf":{"footer":"discreet"}}
+}

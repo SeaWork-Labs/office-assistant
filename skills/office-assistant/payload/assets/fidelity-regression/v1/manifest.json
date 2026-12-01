@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "purpose": "customer-existing-file-fidelity-regression",
+  "generatedBy": "scripts/generate-office-assistant-showcases.mjs",
+  "cases": [
+    {
+      "caseId": "business-review-docx",
+      "scenarioId": "business-review",
+      "format": "docx",
+      "baseline": "assets/showcases/v1/generated/business-review/inputs/prior-report.docx",
+      "baselineSha256": "301c2a8f3868ad1b21f9bda714ab5720fb2b9f330bd153da147565690ee2c9f8",
+      "output": "assets/showcases/v1/generated/business-review/outputs/report.docx",
+      "outputSha256": "d7c43860c5758fa305ca959e433a1f25b4492c89d374ae5a3a30b80b82859979",
+      "changeManifest": "assets/showcases/v1/generated/business-review/evidence/change-manifests/report.change-manifest.json",
+      "checks": {
+        "passed": true,
+        "removedParts": 0,
+        "formatRetentionRate": 1,
+        "bytePreservationRate": 0.9
+      }
+    },
+    {
+      "caseId": "business-review-xlsx",
+      "scenarioId": "business-review",
+      "format": "xlsx",
+      "baseline": "assets/showcases/v1/generated/business-review/inputs/current-data.xlsx",
+      "baselineSha256": "ab5531d874606f4588d6ba00f0127c11f485624058a325c48abc44cbc7b0d7ee",
+      "output": "assets/showcases/v1/generated/business-review/outputs/dashboard.xlsx",
+      "outputSha256": "ac4b931fa76124d13af56afa2309bba9fd271e023e5db592477b9fd750b47903",
+      "changeManifest": "assets/showcases/v1/generated/business-review/evidence/change-manifests/dashboard.change-manifest.json",
+      "checks": {
+        "passed": true,
+        "removedParts": 0,
+        "formatRetentionRate": 1,
+        "bytePreservationRate": 0.923077
+      }
+    },
+    {
+      "caseId": "business-review-pptx",
+      "scenarioId": "business-review",
+      "format": "pptx",
+      "baseline": "assets/showcases/v1/generated/business-review/inputs/company-presentation-template.pptx",
+      "baselineSha256": "c39096c9578b71c10fe770acb0488f7ddcec2ed0136cb579e4b08e1c9ac2c99f",
+      "output": "assets/showcases/v1/generated/business-review/outputs/presentation.pptx",
+      "outputSha256": "35c40b6c771c6fb44c627f2df062b7865462212dca943a0d9e9680af0583fbad",
+      "changeManifest": "assets/showcases/v1/generated/business-review/evidence/change-manifests/presentation.change-manifest.json",
+      "checks": {
+        "passed": true,
+        "removedParts": 0,
+        "formatRetentionRate": 1,
+        "bytePreservationRate": 0.84
+      }
+    },
+    {
+      "caseId": "client-bid-docx",
+      "scenarioId": "client-bid",
+      "format": "docx",
+      "baseline": "assets/showcases/v1/generated/client-bid/inputs/prior-report.docx",
+      "baselineSha256": "f74c76d6ac7f35e64f4622570824e5714cb7f2afee8b7366fe1b75376c3286fa",
+      "output": "assets/showcases/v1/generated/client-bid/outputs/report.docx",
+      "outputSha256": "c303ff7a40554b17416609ffca2bcb35912b8d358fbe0e8e5acd32f825d35048",
+      "changeManifest": "assets/showcases/v1/generated/client-bid/evidence/change-manifests/report.change-manifest.json",
+      "checks": {
+        "passed": true,
+        "removedParts": 0,
+        "formatRetentionRate": 1,
+        "bytePreservationRate": 0.9
+      }
+    },
+    {
+      "caseId": "client-bid-xlsx",
+      "scenarioId": "client-bid",
+      "format": "xlsx",
+      "baseline": "assets/showcases/v1/generated/client-bid/inputs/current-data.xlsx",
+      "baselineSha256": "9d1b5651aee0c6ee022850d82709e2a2551075045018107568fc0ae826eabba2",
+      "output": "assets/showcases/v1/generated/client-bid/outputs/dashboard.xlsx",
+      "outputSha256": "c62521fdd856b207edc3e333e2376f83d6718a15ce30f4f868d22a74dfa74d3c",
+      "changeManifest": "assets/showcases/v1/generated/client-bid/evidence/change-manifests/dashboard.change-manifest.json",
+      "checks": {
+        "passed": true,
+        "removedParts": 0,
+        "formatRetentionRate": 1,
+        "bytePreservationRate": 0.923077
+      }
+    },
+    {
+      "caseId": "client-bid-pptx",
+      "scenarioId": "client-bid",
+      "format": "pptx",
+      "baseline": "assets/showcases/v1/generated/client-bid/inputs/company-presentation-template.pptx",
+      "baselineSha256": "331d02b139dba45050ab3eec7a4d12a4370ddd55ffae4fac8e4c3d31e8924bb5",
+      "output": "assets/showcases/v1/generated/client-bid/outputs/presentation.pptx",
+      "outputSha256": "1314c41b557f59801682c61a544ce2be2dfa93e2d4c59ce219d8e0da58647a94",
+      "changeManifest": "assets/showcases/v1/generated/client-bid/evidence/change-manifests/presentation.change-manifest.json",
+      "checks": {
+        "passed": true,
+        "removedParts": 0,
+        "formatRetentionRate": 1,
+        "bytePreservationRate": 0.84
+      }
+    },
+    {
+      "caseId": "finance-fundraising-docx",
+      "scenarioId": "finance-fundraising",
+      "format": "docx",
+      "baseline": "assets/showcases/v1/generated/finance-fundraising/inputs/prior-report.docx",
+      "baselineSha256": "c5fb0cffed137876712e70cc7ac286586d4bc609935fbe66766d21c6cd712a7d",
+      "output": "assets/showcases/v1/generated/finance-fundraising/outputs/report.docx",
+      "outputSha256": "d7ab72a7513e3f23a74737c9dcadd685dd8dec98bb7db399f1bd7d1b73eaacce",
+      "changeManifest": "assets/showcases/v1/generated/finance-fundraising/evidence/change-manifests/report.change-manifest.json",
+      "checks": {
+        "passed": true,
+        "removedParts": 0,
+        "formatRetentionRate": 1,
+        "bytePreservationRate": 0.9
+      }
+    },
+    {
+      "caseId": "finance-fundraising-xlsx",
+      "scenarioId": "finance-fundraising",
+      "format": "xlsx",
+      "baseline": "assets/showcases/v1/generated/finance-fundraising/inputs/current-data.xlsx",
+      "baselineSha256": "731672189d40fba2d763bc6e12f888486a5cc94294ee4d4b8b44cb22bee97019",
+      "output": "assets/showcases/v1/generated/finance-fundraising/outputs/dashboard.xlsx",
+      "outputSha256": "5bc21f19e67ea044959ae03fda0188e0e924926a47ed21b41893a45ef73e57b6",
+      "changeManifest": "assets/showcases/v1/generated/finance-fundraising/evidence/change-manifests/dashboard.change-manifest.json",
+      "checks": {
+        "passed": true,
+        "removedParts": 0,
+        "formatRetentionRate": 1,
+        "bytePreservationRate": 0.923077
+      }
+    },
+    {
+      "caseId": "finance-fundraising-pptx",
+      "scenarioId": "finance-fundraising",
+      "format": "pptx",
+      "baseline": "assets/showcases/v1/generated/finance-fundraising/inputs/company-presentation-template.pptx",
+      "baselineSha256": "efa682bbdd39fd17553fcbe0d8d4a3744d86bde8aaa9495b399f6d23c36d655b",
+      "output": "assets/showcases/v1/generated/finance-fundraising/outputs/presentation.pptx",
+      "outputSha256": "496003d963326f1771e9153392dd0b9cc6719804f361f5acc8fb9cbafc3b16b3",
+      "changeManifest": "assets/showcases/v1/generated/finance-fundraising/evidence/change-manifests/presentation.change-manifest.json",
+      "checks": {
+        "passed": true,
+        "removedParts": 0,
+        "formatRetentionRate": 1,
+        "bytePreservationRate": 0.84
+      }
+    }
+  ]
+}
